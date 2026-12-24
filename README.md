@@ -2,6 +2,10 @@
 
 Testes automatizados de tela e de API com Playwright e TypeScript, usando a loja de treino [Automation Exercise](https://automationexercise.com).
 
+Depois dos testes, uma IA lê os resultados e as capturas de tela e escreve um relatório. Este é o trecho inicial de um, gerado a partir de uma execução real:
+
+![Relatório com o resumo da IA, os totais da execução e a captura de tela do teste do carrinho comentada](docs/relatorio-exemplo.png)
+
 ## Como rodar
 
 Requer Node.js 20.11 ou superior.
