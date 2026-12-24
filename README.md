@@ -47,7 +47,17 @@ Depois, abra um terminal novo e rode `claude` uma vez para entrar na conta.
 | Camada | Cenários |
 | --- | --- |
 | Tela | login inválido, busca com e sem resultado, carrinho com dois produtos |
+| Acessibilidade | regras WCAG 2.1 A e AA nas páginas de login, produtos e carrinho, com axe-core |
 | API | lista de produtos, método não permitido, busca com e sem parâmetro, login inexistente e sem e-mail |
+
+### Acessibilidade
+
+O axe-core encontrou problemas que já existem no site:
+
+- **Botões sem nome para leitor de tela:** a lupa da busca e o envio da newsletter têm só um ícone.
+- **Contraste baixo:** o texto laranja sobre fundo branco fica abaixo do mínimo da WCAG.
+
+Eles estão registrados em `tests/ui/acessibilidade.spec.ts` como conhecidos, e o teste falha quando surge um problema novo. A lista completa de cada execução vai anexada ao relatório do Playwright. Testes automáticos cobrem só parte da acessibilidade e não substituem a avaliação manual.
 
 ## Estrutura
 
