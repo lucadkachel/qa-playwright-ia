@@ -4,7 +4,7 @@ Testes automatizados de tela e de API com Playwright e TypeScript, usando a loja
 
 ## Como rodar
 
-Requer Node.js 20 ou superior.
+Requer Node.js 20.11 ou superior.
 
 ```bash
 npm install
@@ -12,8 +12,31 @@ npx playwright install chromium
 npm test            # tudo
 npm run test:ui     # só tela
 npm run test:api    # só API
-npm run report      # abre o relatório com as evidências
+npm run report      # abre o relatório do Playwright
 ```
+
+## Relatório com IA
+
+```bash
+npm test
+npm run relatorio
+```
+
+O comando lê o resultado da última execução e gera `relatorio/index.html`, com:
+
+- resumo da execução
+- conferência de cada captura de tela: o que aparece nela bate com o que o teste promete?
+- causa provável e próximo passo para cada falha
+
+Os números, status e erros vêm direto do Playwright. A IA só escreve a análise, tem acesso apenas de leitura e seus trechos aparecem identificados no relatório.
+
+Essa etapa roda na máquina local e usa o [Claude Code](https://code.claude.com/docs/en/setup), que exige um plano pago do Claude ou uma conta de API. Para instalar no Mac ou no Linux:
+
+```bash
+curl -fsSL https://claude.ai/install.sh | bash
+```
+
+Depois, abra um terminal novo e rode `claude` uma vez para entrar na conta.
 
 ## O que é testado
 
@@ -27,9 +50,10 @@ npm run report      # abre o relatório com as evidências
 - `pages/`: Page Objects, com os seletores e as ações de cada tela
 - `tests/ui/`: testes de tela
 - `tests/api/`: testes de API
+- `scripts/relatorio.mjs`: gera o relatório com IA
 - `.github/workflows/`: pipeline que roda os testes e guarda as evidências
 
 ## Próximas etapas
 
-- [ ] Relatório gerado por IA a partir de `test-results/results.json` e das capturas de tela
+- [ ] Relatório com IA também no pipeline
 - [ ] Envio do relatório por e-mail
